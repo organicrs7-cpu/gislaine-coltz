@@ -2,8 +2,10 @@ import React from 'react';
 import { PlayCircle, CheckCircle2, Globe, Sparkles } from 'lucide-react';
 import { Button } from './Button';
 import { IMAGES } from '../constants';
+import { useMoney } from '../lib/region';
 
 export const Hero: React.FC = () => {
+  const money = useMoney();
   const scrollToModules = () => {
     document.getElementById('modules')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -57,7 +59,7 @@ export const Hero: React.FC = () => {
           </h1>
 
           <p className="text-lg text-gray-600 leading-relaxed max-w-lg text-center lg:text-left">
-            No verão, a drenagem pode valer até <strong className="text-gc-dark">R$&nbsp;300 por sessão</strong>. Aprenda o método da Gi e esteja preparada.
+            No verão, a drenagem pode valer até <strong className="text-gc-dark">{money('300', '150')}&nbsp;por sessão</strong>. Aprenda o método da Gi e esteja preparada.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">

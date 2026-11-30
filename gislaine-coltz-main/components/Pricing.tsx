@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from './Button';
 import { Check, ShieldCheck, Zap, Lock, CreditCard, Clock, BookOpen, Star } from 'lucide-react';
+import { useIsIntl, useMoney } from '../lib/region';
 
 export const Pricing: React.FC = () => {
+  const intl = useIsIntl();
+  const money = useMoney();
   const [timeLeft, setTimeLeft] = useState<{ hours: number; minutes: number; seconds: number }>({
     hours: 23,
     minutes: 59,
@@ -68,7 +71,7 @@ export const Pricing: React.FC = () => {
                   <span className="flex items-center gap-2 font-medium text-gray-700">
                     <Check className="w-5 h-5 text-gc-gold shrink-0" /> Formação Completa em Drenagem
                   </span>
-                  <span className="font-bold text-gray-900 whitespace-nowrap">R$ 997,00</span>
+                  <span className="font-bold text-gray-900 whitespace-nowrap">{money('997,00', '180,00')}</span>
                 </div>
 
 
@@ -76,25 +79,25 @@ export const Pricing: React.FC = () => {
                   <span className="flex items-center gap-2 font-medium text-gray-700">
                     <Zap className="w-5 h-5 text-gc-gold shrink-0" /> Bônus: Curso de Detox
                   </span>
-                  <span className="font-bold text-gc-gold whitespace-nowrap">R$ 200,00</span>
+                  <span className="font-bold text-gc-gold whitespace-nowrap">{money('200,00', '36,00')}</span>
                 </div>
                 <div className="flex flex-col md:flex-row justify-between items-center md:items-center py-4 border-b border-gray-100 bg-gc-light -mx-4 px-4 rounded-lg gap-2 text-center md:text-left">
                   <span className="flex items-center gap-2 font-medium text-gray-700">
                     <Zap className="w-5 h-5 text-gc-gold shrink-0" /> Bônus: Precificação de Drenagem e Detox
                   </span>
-                  <span className="font-bold text-gc-gold whitespace-nowrap">R$ 300,00</span>
+                  <span className="font-bold text-gc-gold whitespace-nowrap">{money('300,00', '54,00')}</span>
                 </div>
                 <div className="flex flex-col md:flex-row justify-between items-center md:items-center py-3 border-b border-gray-100 bg-gc-accent/30 -mx-4 px-4 rounded-lg gap-2 text-center md:text-left">
                   <span className="flex items-center gap-2 font-medium text-gray-700">
                     <BookOpen className="w-5 h-5 text-gray-600 shrink-0" /> Bônus: Ebook Linfonodos
                   </span>
-                  <span className="font-bold text-gray-600 whitespace-nowrap">R$ 200,00</span>
+                  <span className="font-bold text-gray-600 whitespace-nowrap">{money('200,00', '36,00')}</span>
                 </div>
                 <div className="flex flex-col md:flex-row justify-between items-center md:items-center py-4 border-b border-gray-100 bg-gc-primary/20 -mx-4 px-4 rounded-lg gap-2 text-center md:text-left">
                   <span className="flex items-center gap-2 font-medium text-gray-700">
                     <Zap className="w-5 h-5 text-gc-dark shrink-0" /> Bônus: Mentoria com a Gi no WhatsApp
                   </span>
-                  <span className="font-bold text-gc-dark whitespace-nowrap">R$ 1.800,00</span>
+                  <span className="font-bold text-gc-dark whitespace-nowrap">{money('1.800,00', '325,00')}</span>
                 </div>
                 <div className="flex flex-col md:flex-row justify-between items-center md:items-center py-4 border-b border-gray-100 bg-gc-primary/20 -mx-4 px-4 rounded-lg gap-2 text-center md:text-left">
                   <span className="flex items-center gap-2 font-medium text-gray-700">
@@ -106,7 +109,7 @@ export const Pricing: React.FC = () => {
 
               <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t border-dashed border-gray-300 text-center md:text-left">
                 <span className="text-lg font-bold text-gray-500">Valor Total Entregue:</span>
-                <span className="text-2xl font-bold text-gray-400 line-through">R$ 3.497,00+</span>
+                <span className="text-2xl font-bold text-gray-400 line-through">{money('3.497,00', '630,00')}+</span>
               </div>
             </div>
 
@@ -140,13 +143,16 @@ export const Pricing: React.FC = () => {
                   <p className="text-gray-300 text-sm mb-10 max-w-sm mx-auto">O menor preço que já ofereci neste curso, com todos os bônus inclusos.</p>
 
                   <div className="mb-10 w-full bg-white/5 rounded-2xl p-6 border border-white/10 group-hover:bg-white/10 transition-colors duration-300">
-                    <p className="text-gray-400 text-base mb-2">De <span className="line-through">R$ 697,00</span> por</p>
+                    <p className="text-gray-400 text-base mb-2">De <span className="line-through">{money('697,00', '129,00')}</span> por</p>
                     <div className="flex flex-col md:flex-row items-center justify-center gap-2 mb-2">
-                      <span className="text-lg text-white/80 pb-2">R$</span>
-                      <span className="text-5xl sm:text-6xl font-bold tracking-tighter text-white">297,00</span>
+                      <span className="text-lg text-white/80 pb-2">{intl ? 'US$' : 'R$'}</span>
+                      <span className="text-5xl sm:text-6xl font-bold tracking-tighter text-white">{intl ? '55,99' : '297,00'}</span>
                     </div>
                     <p className="text-white font-semibold">Mais de 50% de desconto</p>
-                    <p className="text-white/80 text-sm mt-3">Você economiza R$ 400 na formação completa.</p>
+                    <p className="text-white/80 text-sm mt-3">Você economiza {money('400', '73')} na formação completa.</p>
+                    {intl && (
+                      <p className="text-white/60 text-xs mt-3">+ impostos do seu país, calculados no checkout.</p>
+                    )}
                   </div>
 
                   <Button

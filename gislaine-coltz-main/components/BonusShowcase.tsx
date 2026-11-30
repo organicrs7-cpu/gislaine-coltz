@@ -1,12 +1,14 @@
 import React from 'react';
 import { Gift, Users, Smartphone, MessageCircle, BookOpen } from 'lucide-react';
+import { useMoney } from '../lib/region';
 
 export const BonusShowcase: React.FC = () => {
+    const money = useMoney();
     const bonuses = [
         {
             title: "Curso de Detox",
             description: "Aprenda a desintoxicar o organismo e potencializar resultados.",
-            value: "R$ 200,00",
+            value: money('200,00', '36,00'),
             icon: Gift,
             color: "text-gc-dark",
             bg: "bg-gc-primary/30"
@@ -14,7 +16,7 @@ export const BonusShowcase: React.FC = () => {
         {
             title: "Precificação de Drenagem e Detox",
             description: "Aprenda a precificar e como vender ambos.",
-            value: "R$ 300,00",
+            value: money('300,00', '54,00'),
             icon: Smartphone,
             color: "text-gc-dark",
             bg: "bg-gc-gold/20"
@@ -22,7 +24,7 @@ export const BonusShowcase: React.FC = () => {
         {
             title: "Ebook Linfonodos",
             description: "Guia completo de todos os linfonodos e sistema linfático.",
-            value: "R$ 200,00",
+            value: money('200,00', '36,00'),
             icon: BookOpen,
             color: "text-gc-dark",
             bg: "bg-gc-accent/40"
@@ -30,7 +32,7 @@ export const BonusShowcase: React.FC = () => {
         {
             title: "Mentoria com a Gi no WhatsApp",
             description: "Acesso grátis à mentoria com a Gi, direto no WhatsApp dela.",
-            value: "R$ 1.800,00",
+            value: money('1.800,00', '325,00'),
             icon: MessageCircle,
             color: "text-gc-dark",
             bg: "bg-gc-primary/30"
@@ -57,7 +59,7 @@ export const BonusShowcase: React.FC = () => {
                         BÔNUS EXCLUSIVOS
                     </span>
                     <h2 className="text-3xl md:text-5xl font-bold text-gc-text mb-6 leading-tight">
-                        Leve mais de <span className="text-gc-dark">R$ 1.000,00</span> em bônus <br />
+                        Leve mais de <span className="text-gc-dark">{money('1.000,00', '180,00')}</span> em bônus <br />
                         <span className="relative inline-block mt-2">
                             <span className="relative z-10 italic font-serif text-gc-dark/80">totalmente de graça</span>
                             <span className="absolute bottom-1 left-0 w-full h-3 bg-gc-gold/30 -rotate-1 rounded-full -z-0"></span>

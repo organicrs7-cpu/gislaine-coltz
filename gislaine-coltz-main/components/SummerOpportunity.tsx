@@ -1,14 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Sun, CalendarCheck, TrendingUp } from 'lucide-react';
 import { Button } from './Button';
+import { useIsIntl } from '../lib/region';
 
-const COURSE_PRICE = 297;
 const WEEKS_PER_MONTH = 4;
 // Print real dos 4 atendimentos; enquanto for null, a seção aparece só com o texto
 const AGENDA_PRINT: string | null = '/images/agenda-4-atendimentos.webp';
 
-const brl = (n: number) =>
-  n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+// Valores da calculadora: em reais no Brasil, em dólar fora dele
+const CALC = {
+  BR: { coursePrice: 297, min: 150, max: 300, step: 10, start: 200, currency: 'BRL' },
+  INTL: { coursePrice: 55.99, min: 60, max: 150, step: 5, start: 90, currency: 'USD' },
+} as const;
+
+const formatMoney = (n: number, currency: 'BRL' | 'USD') =>
+  n.toLocaleString('pt-BR', { style: 'currency', currency, maximumFractionDigits: 0 });
 
 // Anima o número até o valor novo
 const useAnimatedNumber = (target: number, duration = 450) => {
@@ -69,13 +75,18 @@ const Slider: React.FC<SliderProps> = ({ label, value, min, max, step, display, 
 };
 
 export const SummerOpportunity: React.FC = () => {
-  const [price, setPrice] = useState(200);
+  const intl = useIsIntl();
+  const cfg = intl ? CALC.INTL : CALC.BR;
+  const brl = (n: number) => formatMoney(n, cfg.currency);
+  const [price, setPrice] = useState<number>(cfg.start);
+  // o país chega depois do primeiro carregamento; aí a calculadora troca de moeda
+  useEffect(() => { setPrice(cfg.start); }, [cfg.start]);
   const [perDay, setPerDay] = useState(4);
   const [days, setDays] = useState(5);
 
   const monthly = price * perDay * days * WEEKS_PER_MONTH;
   const summer = monthly * 3;
-  const payback = Math.ceil(COURSE_PRICE / price);
+  const payback = Math.ceil(cfg.coursePrice / price);
 
   const animatedMonthly = useAnimatedNumber(monthly);
   const animatedSummer = useAnimatedNumber(summer);
@@ -111,7 +122,7 @@ export const SummerOpportunity: React.FC = () => {
               Calor, inchaço, retenção de líquido, praia e festas. É quando as clientes mais procuram drenagem e quando aceitam pagar mais por um atendimento bem feito.
             </p>
             <p className="text-lg text-gray-600 leading-relaxed">
-              No verão dá para cobrar de <strong className="text-gc-dark">R$ 200 a R$ 300 por atendimento</strong>. Agora imagina isso no mês inteiro.
+              No verão dá para cobrar de <strong className="text-gc-dark">{intl ? 'US$ 80 a US$ 150' : 'R$ 200 a R$ 300'} por atendimento</strong>. Agora imagina isso no mês inteiro.
             </p>
           </div>
 
@@ -144,9 +155,9 @@ export const SummerOpportunity: React.FC = () => {
               <Slider
                 label="Valor do atendimento"
                 value={price}
-                min={150}
-                max={300}
-                step={10}
+                min={cfg.min}
+                max={cfg.max}
+                step={cfg.step}
                 display={brl(price)}
                 onChange={setPrice}
               />

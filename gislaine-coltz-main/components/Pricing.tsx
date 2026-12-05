@@ -1,45 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Button } from './Button';
-import { Check, ShieldCheck, Zap, Lock, CreditCard, Clock, BookOpen, Star } from 'lucide-react';
+import { Check, ShieldCheck, Zap, Lock, CreditCard, BookOpen } from 'lucide-react';
 import { useIsIntl, useMoney } from '../lib/region';
 
 export const Pricing: React.FC = () => {
   const intl = useIsIntl();
   const money = useMoney();
-  const [timeLeft, setTimeLeft] = useState<{ hours: number; minutes: number; seconds: number }>({
-    hours: 23,
-    minutes: 59,
-    seconds: 59
-  });
-
-  const [currentDateFormatted, setCurrentDateFormatted] = useState('');
-
-  useEffect(() => {
-    const date = new Date();
-    const options: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long' };
-    setCurrentDateFormatted(date.toLocaleDateString('pt-BR', options));
-
-    const calculateTimeLeft = () => {
-      const now = new Date();
-      const endOfDay = new Date();
-      endOfDay.setHours(23, 59, 59, 999);
-
-      const diff = endOfDay.getTime() - now.getTime();
-
-      if (diff > 0) {
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / 1000 / 60) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
-        setTimeLeft({ hours, minutes, seconds });
-      }
-    };
-
-    calculateTimeLeft();
-    const timer = setInterval(calculateTimeLeft, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const formatTime = (time: number) => time.toString().padStart(2, '0');
 
   return (
     <section id="pricing" className="py-24 bg-white relative overflow-hidden">
@@ -125,22 +91,9 @@ export const Pricing: React.FC = () => {
 
                 <div className="relative z-10 flex flex-col items-center text-center">
 
-                  {/* Countdown Badge */}
-                  <div className="w-full bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 mb-8 flex flex-col items-center animate-pulse">
-                    <div className="flex items-center gap-2 text-gc-gold font-bold uppercase tracking-widest text-xs mb-2">
-                      <Clock className="w-4 h-4" /> Oferta por Tempo Limitado
-                    </div>
-                    <div className="text-white font-mono text-lg md:text-xl font-bold">
-                      Termina em: {formatTime(timeLeft.hours)}h {formatTime(timeLeft.minutes)}m {formatTime(timeLeft.seconds)}s
-                    </div>
-                    <p className="text-gray-300 text-xs mt-1">
-                      Válido até hoje, {currentDateFormatted}
-                    </p>
-                  </div>
-
-                  <span className="inline-block bg-gc-gold text-gc-text font-bold uppercase tracking-wider text-xs px-3 py-1 rounded-full mb-4">Super Black</span>
-                  <h3 className="text-3xl md:text-4xl font-bold mb-2">Formação Completa</h3>
-                  <p className="text-gray-300 text-sm mb-10 max-w-sm mx-auto">O menor preço que já ofereci neste curso, com todos os bônus inclusos.</p>
+                  <span className="inline-block bg-gc-gold text-gc-text font-bold uppercase tracking-wider text-xs px-3 py-1 rounded-full mb-4">Turma de Verão</span>
+                  <h3 className="text-3xl md:text-4xl font-bold mb-2">Entre para a Turma de Verão</h3>
+                  <p className="text-gray-300 text-sm mb-10 max-w-sm mx-auto">Formação completa em Drenagem, com todos os bônus inclusos.</p>
 
                   <div className="mb-10 w-full bg-white/5 rounded-2xl p-6 border border-white/10 group-hover:bg-white/10 transition-colors duration-300">
                     <p className="text-gray-400 text-base mb-2">De <span className="line-through">{money('697,00', '129,00')}</span> por</p>
@@ -150,6 +103,7 @@ export const Pricing: React.FC = () => {
                     </div>
                     <p className="text-white font-semibold">Mais de 50% de desconto</p>
                     <p className="text-white/80 text-sm mt-3">Você economiza {money('400', '73')} na formação completa.</p>
+                    <p className="text-gc-gold text-sm font-semibold mt-4">Garanta sua inscrição pelo valor atual antes do próximo reajuste.</p>
                     {intl && (
                       <p className="text-white/60 text-xs mt-3">+ impostos do seu país, calculados no checkout.</p>
                     )}
@@ -157,10 +111,10 @@ export const Pricing: React.FC = () => {
 
                   <Button
                     fullWidth
-                    className="!bg-gc-primary !text-gc-text hover:!bg-white border-0 text-xl py-6 font-bold shadow-[0_0_40px_rgba(255,255,255,0.1)] mb-8 transform hover:scale-105 transition-all"
+                    className="!bg-gc-primary !text-gc-text hover:!bg-white border-0 text-base sm:text-lg leading-snug py-6 font-bold shadow-[0_0_40px_rgba(255,255,255,0.1)] mb-8 transform hover:scale-105 transition-all"
                     onClick={() => window.open("https://pay.cakto.com.br/a4ocx66", "_blank")}
                   >
-                    QUERO A SUPER BLACK
+                    QUERO ENTRAR NA TURMA DE VERÃO
                   </Button>
 
                   <div className="grid grid-cols-2 gap-y-4 gap-x-8 text-xs text-gray-400 w-full max-w-sm mx-auto">

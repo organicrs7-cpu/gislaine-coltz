@@ -131,17 +131,17 @@
   </style>
 </head>
 <body>
-  <div class="bar">Super Black de Drenagem · expira em <strong id="bar-timer">10:00</strong></div>
+  <div class="bar">Turma de Verão · Formação completa com todos os bônus</div>
 
   <div class="wrap">
     <div class="grid">
       <div>
-        <span class="tag"><span class="dot"></span>Super Black</span>
+        <span class="tag"><span class="dot"></span>Turma de Verão</span>
 
-        <h1>Espera. Antes de sair, <em>aproveite a Super Black.</em></h1>
+        <h1>Espera. Antes de sair, <em>entre para a Turma de Verão.</em></h1>
         <p class="lead">
           Você chegou até aqui e eu não quero que o preço seja o motivo de você ficar de fora.
-          Esta é a oferta mais barata que já fiz para a formação, com todos os bônus inclusos.
+          Garanta o valor especial da Turma de Verão, com todos os bônus inclusos.
         </p>
 
         <ul class="list">
@@ -159,20 +159,20 @@
           </li>
           <li>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8b58a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            Valor que não volta a ser oferecido depois que o tempo acabar
+            Valor especial antes do próximo reajuste
           </li>
         </ul>
 
         <div class="card" id="offer">
-          <span class="seal">Oferta única</span>
+          <span class="seal">Turma de Verão</span>
           <p class="from">De <s>R$ 697,00</s> por apenas</p>
           <p class="price"><small>R$</small>297</p>
           <p class="from">à vista no PIX ou cartão</p>
           <span class="save">Você economiza R$ 400,00 (57,4%)</span>
 
-          <a class="cta" id="cta" href="https://pay.cakto.com.br/a4ocx66">Quero aproveitar esta condição</a>
+          <a class="cta" id="cta" href="https://pay.cakto.com.br/a4ocx66">Quero entrar na Turma de Verão</a>
 
-          <p class="timer" id="timer-line">Esta oferta expira em <b id="timer">10:00</b></p>
+          <p class="timer">Garanta sua inscrição pelo valor atual antes do próximo reajuste.</p>
           <div class="safe">
             <span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -201,28 +201,6 @@
 
   <script>
     (function () {
-      var KEY = 'gc_oferta_especial_fim';
-      var DURATION = 10 * 60 * 1000;
-      var end;
-      try {
-        end = parseInt(sessionStorage.getItem(KEY), 10);
-        if (!end || isNaN(end)) { end = Date.now() + DURATION; sessionStorage.setItem(KEY, String(end)); }
-      } catch (e) { end = Date.now() + DURATION; }
-
-      var t1 = document.getElementById('timer');
-      var t2 = document.getElementById('bar-timer');
-      function tick() {
-        var left = Math.max(0, end - Date.now());
-        var m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
-        var txt = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-        t1.textContent = txt; t2.textContent = txt;
-        if (left <= 0) {
-          end = Date.now() + DURATION;
-          try { sessionStorage.setItem(KEY, String(end)); } catch (e) {}
-        }
-      }
-      var iv = setInterval(tick, 1000); tick();
-
       document.getElementById('cta').addEventListener('click', function () {
         if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: 'Oferta Exclusiva Drenagem', value: 297, currency: 'BRL' });
       });

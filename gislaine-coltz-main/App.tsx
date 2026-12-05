@@ -1,5 +1,4 @@
 import React from 'react';
-import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { SummerOpportunity } from './components/SummerOpportunity';
 import { AulaPreview } from './components/AulaPreview';
@@ -18,7 +17,6 @@ import { PhotoMarquee } from './components/ui/photo-marquee';
 function App() {
   return (
     <main className="w-full overflow-x-hidden text-gc-text antialiased">
-      <Header />
       <Hero />
       <SummerOpportunity />
       <AulaPreview />

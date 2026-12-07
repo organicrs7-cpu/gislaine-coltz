@@ -1,5 +1,6 @@
 import React from 'react';
 import { Header } from './components/Header';
+import { CouponPopup } from './components/CouponPopup';
 import { Hero } from './components/Hero';
 import { SummerOpportunity } from './components/SummerOpportunity';
 import { AulaPreview } from './components/AulaPreview';
@@ -52,6 +53,7 @@ function App() {
       </div>
       <Footer />
       <WhatsAppButton />
+      <CouponPopup />
     </main>
   );
 }

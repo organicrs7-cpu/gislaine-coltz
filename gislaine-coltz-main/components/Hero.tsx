@@ -11,7 +11,7 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <div className="relative w-full min-h-screen overflow-hidden flex items-center pt-12">
+    <div className="relative w-full min-h-screen overflow-hidden flex items-center pt-28 lg:pt-12">
       {/* Modern Gradient Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-gc-light via-white to-gc-primary/20 z-0"></div>
 
@@ -47,7 +47,7 @@ export const Hero: React.FC = () => {
 
             <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-gc-gold/50 px-4 py-2 rounded-full shadow-lg shadow-gc-gold/10">
               <Globe className="w-4 h-4 text-gc-gold" />
-              <span className="text-gc-text font-bold text-xs uppercase tracking-wider">Turma de Verão</span>
+              <span className="text-gc-text font-bold text-xs uppercase tracking-wider">Super Black</span>
             </div>
           </div>
 

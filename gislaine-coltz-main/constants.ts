@@ -101,8 +101,8 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "O que está incluído na Turma de Verão?",
-    answer: "Na Turma de Verão, você recebe a formação em Drenagem e todos os bônus: curso de Detox, precificação, e-book de linfonodos, mentoria com a Gi no WhatsApp e comunidade de alunas."
+    question: "O que está incluído na Super Black?",
+    answer: "Na Super Black, você recebe a formação em Drenagem e todos os bônus: curso de Detox, precificação, e-book de linfonodos, mentoria com a Gi no WhatsApp e comunidade de alunas."
   },
   {
     question: "Por quanto tempo tenho acesso?",

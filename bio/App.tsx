@@ -3,6 +3,7 @@ import { MapPin, Phone, Instagram, Youtube, Mail, GraduationCap } from 'lucide-r
 import { VisualLinkCard } from './components/VisualLinkCard';
 import { SimpleLinkButton } from './components/SimpleLinkButton';
 import { BrandIcon } from './components/BrandIcon';
+import { trackBioLink } from './tracking.mjs';
 
 // Brand Colors from Manual
 const COLORS = {
@@ -18,7 +19,7 @@ const App: React.FC = () => {
   const WHATSAPP_LINK = "https://wa.me/message/RTNL6F7Y3IASO1";
 
   const handleNavigation = (url: string) => {
-    window.open(url, '_blank');
+    window.open(trackBioLink(url, window.location.search), '_blank');
   };
 
   return (

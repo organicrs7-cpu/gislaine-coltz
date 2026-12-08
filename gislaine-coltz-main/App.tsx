@@ -9,6 +9,7 @@ import { Instructor } from './components/Instructor';
 import { Modules } from './components/Modules';
 import { BonusShowcase } from './components/BonusShowcase';
 import { Pricing } from './components/Pricing';
+import { Results } from './components/Results';
 
 import { ExtendedTestimonials } from './components/ExtendedTestimonials';
 import { Faq } from './components/Faq';
@@ -46,6 +47,7 @@ function App() {
         <ExtendedTestimonials />
       </div>
       <BonusShowcase />
+      <Results />
       <Pricing />
       <div id="faq">
         <Faq />

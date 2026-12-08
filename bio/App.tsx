@@ -171,7 +171,7 @@ const App: React.FC = () => {
             extraContent={
               <div className="flex flex-col">
                 <span className="text-[10px] opacity-70 line-through text-[#f6f5f2]">De R$ 197</span>
-                <span className="text-xs font-bold text-[#eaddd5]">Apenas R$ 67,00</span>
+                <span className="text-xs font-bold text-[#eaddd5]">Fim de ano: R$ 47,00</span>
               </div>
             }
             onClick={() => handleNavigation("https://gislaine-coltz.vercel.app/detox")}

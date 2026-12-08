@@ -72,7 +72,7 @@ export const Pricing: React.FC = () => {
                         >
                             <div className="text-center mb-8">
                                 <span className="bg-green-100 text-green-700 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
-                                    Oferta Especial de Lançamento
+                                    Promoção de Fim de Ano
                                 </span>
                             </div>
 
@@ -80,18 +80,20 @@ export const Pricing: React.FC = () => {
                                 <p className="text-gray-400 line-through mb-1">De R$ 197,00</p>
                                 <div className="flex items-center justify-center text-brand-dark gap-2">
                                     <span className="text-3xl font-medium">R$</span>
-                                    <span className="text-6xl font-bold tracking-tighter">97,00</span>
+                                    <span className="text-6xl font-bold tracking-tighter">47,00</span>
                                 </div>
-                                <p className="text-gray-500 mt-2">À vista ou em 4x sem juros no Pix</p>
+                                <p className="text-brand-primary font-semibold mt-2">Mais de 75% de desconto</p>
+                                <p className="text-gray-500 mt-2">Economize R$ 150 no protocolo completo.</p>
+                                <p className="text-gray-500 text-sm mt-2">Pague com Pix ou cartão. Parcelamento disponível no checkout.</p>
                                 <div className="mt-5 rounded-2xl bg-brand-surface p-5 text-left">
-                                    <p className="text-brand-primary font-semibold">Pague a entrada e comece a aprender.</p>
-                                    <p className="text-gray-600 text-sm leading-relaxed mt-2">A primeira parcela é a sua entrada. Após a confirmação do pagamento, todo o conteúdo já é liberado para você. As outras 3 parcelas ficam para depois, conforme os vencimentos do checkout.</p>
+                                    <p className="text-brand-primary font-semibold">Feche o ano investindo nos seus atendimentos.</p>
+                                    <p className="text-gray-600 text-sm leading-relaxed mt-2">Aproveite a condição especial de fim de ano e aprenda o protocolo completo com a Gi. Acesso liberado após a confirmação do pagamento.</p>
                                 </div>
                             </div>
 
-                            <a href="https://pay.cakto.com.br/35sa2qv" target="_blank" rel="noopener noreferrer" className="w-full">
+                            <a href="https://pay.cakto.com.br/c5wgs6f" target="_blank" rel="noopener noreferrer" className="w-full">
                                 <Button fullWidth className="py-5 text-lg shadow-brand-primary/40 animate-pulse">
-                                    COMPRAR AGORA
+                                    QUERO A OFERTA DE FIM DE ANO
                                 </Button>
                             </a>
 

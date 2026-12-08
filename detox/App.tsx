@@ -10,19 +10,13 @@ import { EarningsCalculator } from './components/EarningsCalculator';
 import { Results } from './components/Results';
 
 function App() {
-  const hoje = new Date().toLocaleDateString('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    timeZone: 'America/Sao_Paulo',
-  });
-
   return (
     <div className="min-h-screen font-sans bg-brand-surface selection:bg-brand-soft selection:text-brand-dark">
       <header className="detox-offer-bar">
-        <a href="https://pay.cakto.com.br/35sa2qv" target="_blank" rel="noopener noreferrer">
-          <span className="detox-offer-tag">Black</span>
-          <strong>Detox em 4x sem juros no Pix.</strong>{' '}
-          <span className="detox-offer-detail">Válido só até hoje, {hoje}.</span>
+        <a href="https://pay.cakto.com.br/c5wgs6f" target="_blank" rel="noopener noreferrer">
+          <span className="detox-offer-tag">Fim de Ano</span>
+          <strong>De <s>R$ 197</s> por R$ 47.</strong>{' '}
+          <span className="detox-offer-detail">Garanta a condição especial.</span>
         </a>
       </header>
       <main>

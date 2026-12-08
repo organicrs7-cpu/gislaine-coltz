@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Protocolo Detox - Gislaine Coltz</title>
+    <title>Protocolo Detox | Oferta de Fim de Ano - Gislaine Coltz</title>
+    <script src="/utm-cakto.js"></script>
     <script>
       (() => {
         const arm = () => {
@@ -19,7 +20,10 @@
         window.addEventListener('click', onInteraction, true);
         window.addEventListener('keydown', onInteraction, true);
         window.addEventListener('popstate', event => {
-          if (event.state?.detoxOffer === 'exit') location.replace('https://pay.cakto.com.br/g6hhtv9_680339');
+          if (event.state?.detoxOffer === 'exit') {
+            const checkout = 'https://pay.cakto.com.br/c5wgs6f';
+            location.replace(window.__gcDecorateCheckout ? window.__gcDecorateCheckout(checkout) : checkout);
+          }
         });
       })();
     </script>
@@ -85,7 +89,7 @@
   }
 }
 </script>
-  <script type="module" crossorigin src="/detox/assets/index-DilzRIbF.js"></script>
+  <script type="module" crossorigin src="/detox/assets/index-L9aoUF1T.js"></script>
   <link rel="stylesheet" crossorigin href="/detox/assets/index-CtsHl19G.css">
 </head>
   <body class="bg-brand-surface text-gray-800 antialiased selection:bg-brand-soft selection:text-brand-primary">

@@ -138,9 +138,9 @@ export const Pricing: React.FC = () => {
                     </p>
                   </div>
 
-                  <span className="inline-block bg-gc-gold text-gc-text font-bold uppercase tracking-wider text-xs px-3 py-1 rounded-full mb-4">Super Black</span>
+                  <span className="inline-block bg-gc-gold text-gc-text font-bold uppercase tracking-wider text-xs px-3 py-1 rounded-full mb-4">Última oferta do ano</span>
                   <h3 className="text-3xl md:text-4xl font-bold mb-2">Formação Completa</h3>
-                  <p className="text-gray-300 text-sm mb-10 max-w-sm mx-auto">O menor preço que já ofereci neste curso, com todos os bônus inclusos.</p>
+                  <p className="text-gray-300 text-sm mb-10 max-w-sm mx-auto">Aproveite a última oferta do ano para adquirir a formação em Drenagem, com todos os bônus inclusos.</p>
 
                   <div className="mb-10 w-full bg-white/5 rounded-2xl p-6 border border-white/10 group-hover:bg-white/10 transition-colors duration-300">
                     <p className="text-gray-400 text-base mb-2">De <span className="line-through">{money('697,00', '129,00')}</span> por</p>
@@ -160,7 +160,7 @@ export const Pricing: React.FC = () => {
                     className="!bg-gc-primary !text-gc-text hover:!bg-white border-0 text-xl py-6 font-bold shadow-[0_0_40px_rgba(255,255,255,0.1)] mb-8 transform hover:scale-105 transition-all"
                     onClick={() => window.open("https://pay.cakto.com.br/a4ocx66", "_blank")}
                   >
-                    QUERO A SUPER BLACK
+                    QUERO GARANTIR ESSA OFERTA
                   </Button>
 
                   <div className="grid grid-cols-2 gap-y-4 gap-x-8 text-xs text-gray-400 w-full max-w-sm mx-auto">

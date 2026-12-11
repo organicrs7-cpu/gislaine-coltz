@@ -47,7 +47,7 @@ export const Hero: React.FC = () => {
 
             <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-gc-gold/50 px-4 py-2 rounded-full shadow-lg shadow-gc-gold/10">
               <Globe className="w-4 h-4 text-gc-gold" />
-              <span className="text-gc-text font-bold text-xs uppercase tracking-wider">Super Black</span>
+              <span className="text-gc-text font-bold text-xs uppercase tracking-wider">Última oferta do ano</span>
             </div>
           </div>
 

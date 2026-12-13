@@ -25,7 +25,8 @@
     h2 {font-size:clamp(32px,4vw,48px)}
     article p {color:#ebdedb;margin:18px 0}
     .price {display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid #ffffff30;padding-top:16px}
-    strong {display:block;font-size:clamp(44px,5vw,60px);line-height:1.2;letter-spacing:-.05em}
+    strong {display:block;font-size:clamp(32px,4vw,52px);line-height:1.2;letter-spacing:-.05em}
+    strong span {font-size:.6em}
     .save {background:#ffffff12;color:#ffe4d9;font-weight:500;border-radius:8px;padding:6px 10px;font-size:14px}
     .cta {display:block;background:#f1c6b6;color:#301f22;border-radius:15px;padding:18px 12px;margin:20px 0 12px;text-align:center;text-decoration:none;font-weight:700}
     .cta:hover {background:#ffe2d5}
@@ -58,14 +59,25 @@
         <h2 id="oferta">Formação em Drenagem Linfática</h2>
         <p>Quer oferecer mais uma técnica às suas clientes? Aprenda comigo as manobras da drenagem corporal, a sequência de cada sessão e como definir o valor do atendimento.</p>
         <div class="price">
-          <div>De <s>R$ 297</s> por<strong>R$ 197</strong></div>
-          <span class="save">R$ 100 de desconto</span>
+          <div>De <s>R$ 297</s> por R$ 147<strong><span>12x de</span> R$ 15,64</strong>no cartão (total de R$ 187,68)</div>
+          <span class="save">ou R$ 140,64 no Pix</span>
         </div>
-        <a class="cta" href="https://pay.cakto.com.br/c5ety8o?src=obrigado_detox&amp;utm_content=obrigado_detox">Quero a Drenagem por R$ 197 &rarr;</a>
+        <a class="cta" href="https://pay.cakto.com.br/377ck7v?src=obrigado_detox&amp;utm_content=obrigado_detox">Quero aproveitar a oferta de Drenagem &rarr;</a>
         <small>Compra opcional. Seu acesso ao Detox não depende desta oferta.</small>
       </article>
     </section>
     <footer>Precisa de ajuda? <a href="https://wa.me/message/RTNL6F7Y3IASO1">Fale comigo no WhatsApp</a></footer>
   </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const link = document.querySelector('.cta');
+      const checkout = new URL(window.__gcDecorateCheckout?.(link.href) || link.href);
+      const defaults = {utm_source: 'detox', utm_medium: 'pos_compra', utm_campaign: 'upsell_drenagem'};
+      for (const [key, value] of Object.entries(defaults)) {
+        if (!checkout.searchParams.get(key)) checkout.searchParams.set(key, value);
+      }
+      link.href = checkout.href;
+    });
+  </script>
 </body>
 </html>

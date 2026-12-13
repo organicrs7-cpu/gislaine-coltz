@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Ticket, X } from 'lucide-react';
 
-const CHECKOUT = 'https://pay.cakto.com.br/32gibnw';
+const CHECKOUT = 'https://pay.cakto.com.br/32gibnw?src=drenagem_popup';
 const SESSION_KEY = 'gc_discount_popup_shown';
 
 export const CouponPopup: React.FC = () => {

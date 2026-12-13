@@ -19,7 +19,7 @@ export function trackBioLink(url, search = '') {
     utm_source: incoming.get('utm_source') || 'instagram',
     utm_medium: incoming.get('utm_medium') || 'bio',
     utm_campaign: incoming.get('utm_campaign') || 'link_bio',
-    utm_content: `bio_${content}`,
+    utm_content: incoming.get('utm_content') || `bio_${content}`,
     src: `bio_${content}`,
   };
   for (const key of ['utm_term', 'fbclid', 'sck']) {

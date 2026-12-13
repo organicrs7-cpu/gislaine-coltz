@@ -163,7 +163,7 @@ export const Obrigado: React.FC = () => {
             </div>
 
             <div className="space-y-3">
-              <a href="https://pay.cakto.com.br/xkzou5i_923465" target="_blank" rel="noopener noreferrer" className="w-full block">
+              <a href="https://pay.cakto.com.br/xkzou5i_923465?src=piriforme_obrigado" target="_blank" rel="noopener noreferrer" className="w-full block">
                 <Button fullWidth className="py-3 px-4 text-xs font-bold shadow-brand-primary/30 animate-pulse">
                   GARANTIR MINHA VAGA
                 </Button>

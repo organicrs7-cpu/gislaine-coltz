@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Protocolo Detox | Oferta de Fim de Ano - Gislaine Coltz</title>
-    <script src="/utm-cakto.js"></script>
+    <script src="/utm-cakto.js" data-src="detox_principal"></script>
     <script>
       (() => {
         const arm = () => {
@@ -21,7 +21,7 @@
         window.addEventListener('keydown', onInteraction, true);
         window.addEventListener('popstate', event => {
           if (event.state?.detoxOffer === 'exit') {
-            const checkout = 'https://pay.cakto.com.br/c5wgs6f';
+            const checkout = 'https://pay.cakto.com.br/c5wgs6f?src=detox_backredirect';
             location.replace(window.__gcDecorateCheckout ? window.__gcDecorateCheckout(checkout) : checkout);
           }
         });

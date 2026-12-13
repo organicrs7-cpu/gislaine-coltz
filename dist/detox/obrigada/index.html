@@ -80,7 +80,7 @@
         <div class="price">
           <div>De <s>R$ 297</s> por R$ 197<strong><span>12x de</span> R$ 20,92</strong></div>
         </div>
-        <a class="cta" href="https://pay.cakto.com.br/c5ety8o?src=obrigado_detox_197&amp;utm_content=upsell_197">Sim, quero aproveitar essa oferta &rarr;</a>
+        <a class="cta" href="https://pay.cakto.com.br/c5ety8o?src=obrigado_detox_197">Sim, quero aproveitar essa oferta &rarr;</a>
         <button class="decline" type="button" aria-haspopup="dialog">Não, obrigada. Quero apenas o Detox.</button>
         <small>Compra opcional. Seu acesso ao Detox não depende desta oferta.</small>
       </article>
@@ -94,7 +94,7 @@
     <p>Quero que você aprenda Drenagem comigo também. Por isso, liberei <b>mais R$ 50 de desconto</b> na formação.</p>
     De <s>R$ 197</s> por R$ 147
     <strong><span>12x de</span> R$ 15,64</strong>
-    <a class="cta" href="https://pay.cakto.com.br/377ck7v?src=obrigado_detox_147&amp;utm_content=downsell_147">Quero aproveitar esse desconto &rarr;</a>
+    <a class="cta" href="https://pay.cakto.com.br/377ck7v?src=obrigado_detox_147">Quero aproveitar esse desconto &rarr;</a>
     <a class="decline" href="https://aluno.cakto.com.br/">Não, obrigado. Quero acessar meu curso na Cakto.</a>
   </dialog>
   <script>
@@ -106,6 +106,9 @@
       const defaults = {utm_source: 'detox', utm_medium: 'pos_compra', utm_campaign: 'upsell_drenagem'};
       for (const link of document.querySelectorAll('.cta')) {
         const checkout = new URL(window.__gcDecorateCheckout?.(link.href) || link.href);
+        if (!checkout.searchParams.has('utm_content')) {
+          checkout.searchParams.set('utm_content', link.closest('dialog') ? 'downsell_147' : 'upsell_197');
+        }
         for (const [key, value] of Object.entries(defaults)) {
           if (!checkout.searchParams.get(key)) checkout.searchParams.set(key, value);
         }

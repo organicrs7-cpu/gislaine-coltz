@@ -1,10 +1,10 @@
 /*
  * Repasse de UTMs para o checkout da Cakto (Cakto Analytics Pro).
  * 1) Guarda utm_*, src, sck e fbclid da URL de entrada (7 dias, por navegador).
- * 2) Acrescenta esses parâmetros em todo link ou window.open para *.cakto.com.br.
- * Não altera parâmetros que o link do checkout já tenha.
+ * 2) Reserva src para a oferta, sem substituir as UTMs do anúncio.
  */
 (function () {
+  var page = document.currentScript.dataset.src;
   var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'sck', 'fbclid'];
   var STORE = 'gc_utms';
   var TTL = 7 * 24 * 60 * 60 * 1000;
@@ -35,11 +35,22 @@
   function decorate(url) {
     try {
       var u = new URL(url, location.href);
-      if (!/(^|\.)cakto\.com\.br$/.test(u.hostname)) return url;
+      if (u.hostname !== 'pay.cakto.com.br') return url;
       var p = params();
+      var source = u.searchParams.get('src') || page;
+      if (source) u.searchParams.set('src', source);
       Object.keys(p).forEach(function (k) {
         if (!u.searchParams.has(k)) u.searchParams.set(k, p[k]);
       });
+      if (page && source) {
+        var defaults = {
+          utm_source: 'direto', utm_medium: 'site',
+          utm_campaign: source.split('_')[0], utm_content: source
+        };
+        Object.keys(defaults).forEach(function (k) {
+          if (!u.searchParams.has(k)) u.searchParams.set(k, defaults[k]);
+        });
+      }
       return u.toString();
     } catch (e) {
       return url;
@@ -54,11 +65,14 @@
     return nativeOpen.apply(window, arguments);
   };
 
-  document.addEventListener('click', function (e) {
+  function trackLink(e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href');
     var decorated = decorate(href);
     if (decorated !== href) a.setAttribute('href', decorated);
-  }, true);
+  }
+  ['click', 'auxclick', 'contextmenu'].forEach(function (event) {
+    document.addEventListener(event, trackLink, true);
+  });
 })();

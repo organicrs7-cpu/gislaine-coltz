@@ -27,25 +27,46 @@ export const Pricing: React.FC = () => {
                                 <h2 className="text-3xl font-bold mb-2">Protocolo Detox</h2>
                                 <p className="text-brand-soft text-sm uppercase tracking-wider mb-8">Com Manta Térmica</p>
 
-                                <div className="space-y-5">
-                                    <h3 className="text-lg font-semibold border-b border-white/20 pb-2 mb-4">O que está incluso:</h3>
+                                <div className="space-y-3.5">
+                                    <h3 className="text-lg font-semibold border-b border-white/20 pb-2 mb-4">Tudo o que você leva hoje:</h3>
                                     {[
-                                        "Aulas Práticas Gravadas (Passo a Passo)",
-                                        "E-book de Apoio Completo (PDF)",
-                                        "Suporte para dúvidas"
+                                        { text: <><strong>Aulas Práticas Gravadas na Maca</strong> — passo a passo completo do Protocolo Detox</> },
+                                        { text: <><strong>Finalização Detox + Ativação</strong> — como potencializar cada atendimento</> },
+                                        { text: <><strong>Guia Completo de Produtos</strong> — o que usar, rendimento e <strong>links diretos de compra</strong></> },
+                                        { text: <><strong>Escolha da Melhor Manta Térmica</strong> — qual modelo comprar com <strong>link direto</strong></> },
+                                        { text: <><strong>Precificação, Combos e Pacotes</strong> — quanto cobrar para lucrar muito mais</> },
+                                        {
+                                            highlight: true,
+                                            text: <><strong>BÔNUS EXCLUSIVO: AULA DE MANOBRAS DE DRENAGEM</strong> <span className="block text-xs text-brand-soft font-normal mt-0.5">+ condição especial exclusiva para alunas no curso completo</span></>
+                                        },
+                                        { text: <><strong>E-book: Alimentos que Ajudam o Sistema Linfático</strong></> },
+                                        { text: <><strong>E-book Técnico de Apoio do Protocolo</strong></> },
+                                        { text: <><strong>Kit com 4 PDFs Extras</strong> — caderno de estudo, checklist, fichas e custos/divulgação</> },
+                                        { text: <><strong>Suporte Direto no WhatsApp da Gi</strong> — tire suas dúvidas direto com a professora</> },
+                                        { text: <><strong>Acesso Imediato à Edição Atualizada</strong> — tudo já liberado na área de membros</> }
                                     ].map((item, i) => (
                                         <motion.div
                                             key={i}
                                             initial={{ opacity: 0, x: -20 }}
                                             whileInView={{ opacity: 1, x: 0 }}
                                             viewport={{ once: true }}
-                                            transition={{ delay: 0.3 + (i * 0.1) }}
-                                            className="flex items-center gap-4"
+                                            transition={{ delay: 0.15 + (i * 0.05) }}
+                                            className={`flex items-start gap-3.5 ${
+                                                item.highlight
+                                                    ? 'bg-white/15 border border-white/30 rounded-2xl p-3.5 -mx-2 shadow-sm'
+                                                    : ''
+                                            }`}
                                         >
-                                            <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                                                <Check className="w-4 h-4 text-white" />
+                                            <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
+                                                item.highlight ? 'bg-white text-brand-primary' : 'bg-white/20 text-white'
+                                            }`}>
+                                                <Check className="w-4 h-4" />
                                             </div>
-                                            <span className="text-brand-surface font-light">{item}</span>
+                                            <span className={`text-sm leading-snug ${
+                                                item.highlight ? 'text-white font-bold tracking-wide' : 'text-brand-surface font-light'
+                                            }`}>
+                                                {item.text}
+                                            </span>
                                         </motion.div>
                                     ))}
                                 </div>
@@ -85,15 +106,11 @@ export const Pricing: React.FC = () => {
                                 <p className="text-brand-primary font-semibold mt-2">Mais de 75% de desconto</p>
                                 <p className="text-gray-500 mt-2">Economize R$ 150 no protocolo completo.</p>
                                 <p className="text-gray-500 text-sm mt-2">Pague com Pix ou cartão. Parcelamento disponível no checkout.</p>
-                                <div className="mt-5 rounded-2xl bg-brand-surface p-5 text-left">
-                                    <p className="text-brand-primary font-semibold">Feche o ano investindo nos seus atendimentos.</p>
-                                    <p className="text-gray-600 text-sm leading-relaxed mt-2">Aproveite a condição especial de fim de ano e aprenda o protocolo completo com a Gi. Acesso liberado após a confirmação do pagamento.</p>
-                                </div>
                             </div>
 
-                            <a href="https://pay.cakto.com.br/c5wgs6f" target="_blank" rel="noopener noreferrer" className="w-full">
-                                <Button fullWidth className="py-5 text-lg shadow-brand-primary/40 animate-pulse">
-                                    QUERO A OFERTA DE FIM DE ANO
+                            <a href="https://pay.cakto.com.br/c5wgs6f" target="_blank" rel="noopener noreferrer" className="w-full block">
+                                <Button fullWidth className="px-6 py-4 text-sm sm:text-base font-bold tracking-wide shadow-brand-primary/40 animate-pulse whitespace-nowrap">
+                                    QUERO APROVEITAR A OFERTA
                                 </Button>
                             </a>
 

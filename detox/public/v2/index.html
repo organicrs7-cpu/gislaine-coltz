@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protocolo Detox | Oferta de Fim de Ano - Gislaine Coltz</title>
+    <script src="/utm-cakto.js"></script>
+    <script>
+      (() => {
+        const arm = () => {
+          if (history.state?.detoxOffer) return;
+          history.replaceState({ ...history.state, detoxOffer: 'exit' }, '');
+          history.pushState({ ...history.state, detoxOffer: 'page' }, '');
+        };
+        const onInteraction = () => {
+          window.removeEventListener('click', onInteraction, true);
+          window.removeEventListener('keydown', onInteraction, true);
+          arm();
+        };
+        window.addEventListener('click', onInteraction, true);
+        window.addEventListener('keydown', onInteraction, true);
+        window.addEventListener('popstate', event => {
+          if (event.state?.detoxOffer === 'exit') {
+            const checkout = 'https://pay.cakto.com.br/c5wgs6f';
+            location.replace(window.__gcDecorateCheckout ? window.__gcDecorateCheckout(checkout) : checkout);
+          }
+        });
+      })();
+    </script>
+    <!-- Meta Pixel: same configuration as the drainage page. -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '749133820890800');
+      fbq('track', 'PageView');
+    </script>
+    <link rel="icon" type="image/png" href="/detox/favicon.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                primary: '#9d6a6b', // Dark Rose (Cor PrimÃ¡ria)
+                soft: '#eaddd5',    // Light Rose (Cor PrimÃ¡ria)
+                secondary: '#cea29b', // Medium Beige (Cor SecundÃ¡ria)
+                surface: '#f6f5f2',   // Off-white (Cor SecundÃ¡ria)
+                accent: '#d8d4c9',    // Greenish Beige (Cor de Destaque)
+                dark: '#5a4647',      // Matches the drainage page
+              }
+            },
+            fontFamily: {
+              sans: ['Poppins', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        scroll-behavior: smooth;
+      }
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+    </style>
+
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react/": "https://esm.sh/react@18.3.1/",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/": "https://esm.sh/react-dom@18.3.1/",
+    "lucide-react": "https://esm.sh/lucide-react@0.344.0?deps=react@18.3.1",
+    "framer-motion": "https://esm.sh/framer-motion@10.18.0?deps=react@18.3.1,react-dom@18.3.1"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/detox/v2/assets/index-L9aoUF1T.js"></script>
+  <link rel="stylesheet" crossorigin href="/detox/v2/assets/index-CtsHl19G.css">
+</head>
+  <body class="bg-brand-surface text-gray-800 antialiased selection:bg-brand-soft selection:text-brand-primary">
+    <noscript><img height="1" width="1" style="display:none" alt=""
+      src="https://www.facebook.com/tr?id=749133820890800&ev=PageView&noscript=1"
+    /></noscript>
+    <div id="root"></div>
+  </body>
+</html>
+

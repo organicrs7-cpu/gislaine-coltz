@@ -73,6 +73,9 @@ summary:after{position:absolute;right:0;top:0}
 #discount .close{font-size:22px;line-height:32px;width:32px}
 #discount small{display:block;margin-top:14px}
 body:has(dialog[open]){overflow:hidden}
+.available{color:var(--rose);font-size:16px;line-height:1.45;margin-bottom:14px;text-wrap:balance}
+.available strong{font-weight:600}
+@media(max-width:760px){.available{font-size:14px;margin:-4px auto 14px;max-width:38ch}}
 .year-end{display:flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(105deg,#30191b,#62302c,#30191b);color:#fff9f5;padding:11px 12px;text-align:center;font-size:15px;line-height:1.4}
 .year-end b{background:#ffd2b9;color:#401d19;border-radius:5px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px}
 .year-end strong,.deadline{color:#ffd2b9}
@@ -91,6 +94,7 @@ body:has(dialog[open]){overflow:hidden}
 <main>
 <section class="wrap hero"><div class="intro"><div class="eyebrow">Curso online com Gislaine Coltz</div>
 <h1>Drenagem<br> linfática <em>na prática.</em></h1>
+<div class="available"><strong>Já disponíveis no curso:</strong> drenagem em gestantes e drenagem facial.</div>
 <p>Eu te ensino do zero a posição das mãos, a pressão e a sequência de cada movimento.</p>
 <div class="facts"><span>Aulas gravadas</span><span>1 ano de acesso</span><span>Bônus inclusos</span></div>
 <div class="price"><s>R$ 297</s><strong>R$ 237,45</strong></div>
@@ -102,11 +106,12 @@ body:has(dialog[open]){overflow:hidden}
 <section class="wrap pad" id="alunas"><div class="eyebrow">Mensagens das alunas</div><h2>O que minhas alunas <em>me contam.</em></h2><p>Toque nas mensagens para ampliar.</p><div class="gallery"></div></section>
 <div class="light"><section class="wrap split"><div><div class="eyebrow">Planeje sua agenda</div><h2>Quanto você cobraria <em>por sessão?</em></h2><p>Faça uma simulação para quatro semanas. No curso, eu te mostro como definir seu preço e organizar os atendimentos.</p></div>
 <div class="calc"><label>Valor da sessão <output id="valor"></output><input type="range" id="preco" min="50" max="350" step="10" value="200"></label><label>Sessões por semana <output id="vezes"></output><input type="range" id="n" min="1" max="25" value="3"></label><small>Faturamento bruto em 4 semanas, antes dos custos</small><strong id="total"></strong></div></section></div>
-<section class="wrap split" id="curso"><div><div class="eyebrow">Por dentro do curso</div><h2>Do primeiro movimento <em>ao atendimento.</em></h2><p>Conheça os quatro temas da formação.</p></div>
+<section class="wrap split" id="curso"><div><div class="eyebrow">Por dentro do curso</div><h2>Do primeiro movimento <em>ao atendimento.</em></h2><p>Conheça os cinco temas da formação.</p></div>
 <div><details open><summary>01　Fundamentos da drenagem</summary><p>Sistema linfático, localização dos linfonodos, direção dos movimentos e pressão das mãos.</p></details>
 <details><summary>02　Método Gislaine Coltz</summary><p>A sequência para pernas, pés, abdômen, braços, mãos, costas e cintura. Eu mostro o ritmo, as repetições e os erros mais comuns.</p></details>
 <details><summary>03　Drenagem em gestantes</summary><p>Cuidados específicos e adaptações de pressão e posicionamento.</p></details>
-<details><summary>04　Como vender seus atendimentos</summary><p>Como apresentar o serviço, definir seu preço e organizar sua agenda.</p></details></div></section>
+<details><summary>04　Drenagem facial</summary><p>Aula prática de drenagem linfática no rosto, já disponível na formação.</p></details>
+<details><summary>05　Como vender seus atendimentos</summary><p>Como apresentar o serviço, definir seu preço e organizar sua agenda.</p></details></div></section>
 
 <div class="dark"><section class="wrap split" id="oferta"><div><div class="eyebrow">Formação online</div><h2>Drenagem linfática <em>com a Gi.</em></h2><p>Além das aulas, você recebe o curso de Detox, o material de precificação, o e-book de linfonodos, a mentoria e a comunidade de alunas.</p><p class="support">Você também recebe meu WhatsApp pessoal para tirar dúvidas comigo durante o curso.</p></div>
 <div class="offer"><span class="deadline">Economize R$ 59,55 até 31 de dezembro</span><div class="price"><s>R$ 297</s><strong>R$ 237,45</strong></div>1 ano de acesso ao curso e bônus incluídos.<a class="cta" href="https://pay.cakto.com.br/32gibnw">Quero me inscrever</a><br><small>Certificado e acesso vitalício são opcionais, cobrados à parte no checkout.</small></div></section></div>

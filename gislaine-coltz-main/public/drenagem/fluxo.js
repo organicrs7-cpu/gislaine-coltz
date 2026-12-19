@@ -28,6 +28,25 @@
   promo.querySelectorAll('button').forEach(btn => btn.onclick = () => promo.close())
   promo.onclose = () => clearInterval(countdown)
   promo.onclick = e => { if(e.target===promo) promo.close() }
+  const deadline = Date.parse('2027-01-01T00:00:00-03:00')
+  function endCampaign() {
+    if (Date.now() < deadline) return
+    clearInterval(tick)
+    promo.close()
+    document.querySelectorAll('.year-end, .deadline, .price s').forEach(el => el.remove())
+    document.querySelectorAll('.price strong').forEach(el => el.textContent = 'R$ 297')
+    document.querySelectorAll('main a[href^="https://pay.cakto.com.br/32gibnw"]').forEach(link => {
+      link.href = link.href.replace('/32gibnw', '/a4ocx66')
+    })
+    document.removeEventListener('visibilitychange', endCampaign)
+    window.removeEventListener('pageshow', endCampaign)
+  }
+  if (Date.now() >= deadline) endCampaign()
+  else {
+    setTimeout(endCampaign, Math.min(deadline - Date.now(), 2147483647))
+    document.addEventListener('visibilitychange', endCampaign)
+    window.addEventListener('pageshow', endCampaign)
+  }
   // Keep in-page navigation out of the exit flow.
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', e => {

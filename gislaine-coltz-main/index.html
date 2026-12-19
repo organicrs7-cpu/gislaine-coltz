@@ -73,18 +73,28 @@ summary:after{position:absolute;right:0;top:0}
 #discount .close{font-size:22px;line-height:32px;width:32px}
 #discount small{display:block;margin-top:14px}
 body:has(dialog[open]){overflow:hidden}
+.year-end{display:flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(105deg,#30191b,#62302c,#30191b);color:#fff9f5;padding:11px 12px;text-align:center;font-size:15px;line-height:1.4}
+.year-end b{background:#ffd2b9;color:#401d19;border-radius:5px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px}
+.year-end strong,.deadline{color:#ffd2b9}
+.deadline{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.offer .price strong{font-size:clamp(32px,5vw,50px)}
+@media(max-width:600px){
+ .year-end{flex-direction:column;gap:5px;font-size:14px}
+ .year-end b{font-size:11px;padding:3px 8px}
+}
 
 </style></head><body><noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=749133820890800&ev=PageView&noscript=1"
   /></noscript>
+<a class="year-end" href="#oferta"><b>O preço caiu!</b><span>De <s>R$ 297</s> por <strong>R$ 237,45</strong> só até <strong>31/12</strong> ↓</span></a>
 <header><a class="brand" href="#"><img src="/drenagem/gi.webp" alt="">Gislaine Coltz</a><nav><a href="#aula">Aula prática</a><a href="#alunas">Depoimentos</a><a href="#curso">Conteúdo</a><a href="#faq">Dúvidas</a></nav><a href="#oferta">Ver oferta ↓</a></header>
 <main>
 <section class="wrap hero"><div class="intro"><div class="eyebrow">Curso online com Gislaine Coltz</div>
 <h1>Drenagem<br> linfática <em>na prática.</em></h1>
 <p>Eu te ensino do zero a posição das mãos, a pressão e a sequência de cada movimento.</p>
 <div class="facts"><span>Aulas gravadas</span><span>1 ano de acesso</span><span>Bônus inclusos</span></div>
-<div class="price"><s>R$ 697</s><strong>R$ 297</strong></div>
-<div class="actions"><a class="cta" href="https://pay.cakto.com.br/a4ocx66">Quero me inscrever</a><button class="play" onclick="watch()">Assistir à aula</button></div></div>
+<div class="price"><s>R$ 297</s><strong>R$ 237,45</strong></div>
+<div class="actions"><a class="cta" href="https://pay.cakto.com.br/32gibnw">Quero me inscrever</a><button class="play" onclick="watch()">Assistir à aula</button></div></div>
 <div class="show"><button class="comparison" aria-label="Ampliar antes e depois da drenagem" onclick="openMedia(this.querySelector('img').outerHTML)"><img src="/drenagem/perfil.jpg" alt="Drenagem abdominal, antes acima e depois abaixo" width="720" height="1280"><span>Antes</span><span>Depois</span></button><div class="controls"><button aria-label="Resultado anterior" onclick="slide(-1)">←</button><span id="count" aria-live="polite">1 / 3</span><button aria-label="Próximo resultado" onclick="slide(1)">→</button></div></div></section>
 <div class="light"><section class="wrap split" id="aula"><div class="heading"><div class="eyebrow">Trecho do curso · 30 segundos</div><h2>Olha como eu faço <em>cada movimento.</em></h2></div>
 <video id="lesson" controls playsinline preload="none" poster="/drenagem/mao.jpg" src="/drenagem/aula.mp4" aria-label="Aula de drenagem abdominal com Gislaine Coltz"></video>
@@ -99,7 +109,7 @@ body:has(dialog[open]){overflow:hidden}
 <details><summary>04　Como vender seus atendimentos</summary><p>Como apresentar o serviço, definir seu preço e organizar sua agenda.</p></details></div></section>
 
 <div class="dark"><section class="wrap split" id="oferta"><div><div class="eyebrow">Formação online</div><h2>Drenagem linfática <em>com a Gi.</em></h2><p>Além das aulas, você recebe o curso de Detox, o material de precificação, o e-book de linfonodos, a mentoria e a comunidade de alunas.</p><p class="support">Você também recebe meu WhatsApp pessoal para tirar dúvidas comigo durante o curso.</p></div>
-<div class="offer"><div class="price"><s>R$ 697</s><strong>R$ 297</strong></div>1 ano de acesso ao curso e bônus incluídos.<a class="cta" href="https://pay.cakto.com.br/a4ocx66">Quero me inscrever</a><br><small>Certificado e acesso vitalício são opcionais, cobrados à parte no checkout.</small></div></section></div>
+<div class="offer"><span class="deadline">Economize R$ 59,55 até 31 de dezembro</span><div class="price"><s>R$ 297</s><strong>R$ 237,45</strong></div>1 ano de acesso ao curso e bônus incluídos.<a class="cta" href="https://pay.cakto.com.br/32gibnw">Quero me inscrever</a><br><small>Certificado e acesso vitalício são opcionais, cobrados à parte no checkout.</small></div></section></div>
 <section class="wrap split"><div class="bio"><img src="/drenagem/gi.webp" alt="Gislaine Coltz"></div><div><div class="eyebrow">Sua professora</div><h2>Oi, eu sou a <em>Gi.</em></h2><p>Quando ensino drenagem, gosto de mostrar de perto o que acontece na maca. Onde começa a manobra? Quando mudo a posição da mão? É assim que vou te acompanhar nas aulas, do primeiro movimento à sequência completa.</p></div></section>
 <div class="light"><section class="wrap split" id="faq"><h2>Ficou alguma <em>dúvida?</em></h2><div>
 <details><summary>Preciso ter experiência?</summary><p>Não. As aulas começam pelos fundamentos e avançam para a prática.</p></details>
@@ -128,10 +138,10 @@ for(let i=1;i<=4;i++){let el=document.createElement('button');el.innerHTML='<img
 function calc(){let v=q('#preco').value,n=q('#n').value;q('#valor').value='R$ '+v;q('#vezes').value=n;q('#total').textContent='R$ '+(v*n*4).toLocaleString('pt-BR')}q('.calc').oninput=calc;calc()
 </script><dialog id="discount" aria-labelledby="discount-title">
 <button class="close" aria-label="Fechar desconto" autofocus>×</button>
-<h2 id="discount-title">Separei um desconto <em>pra você!</em></h2>
+<h2 id="discount-title">O preço caiu <em>até 31/12!</em></h2>
 <p>Curso de Drenagem Linfática com todos os bônus</p><br>
 De <s>R$ 297,00</s> por <strong>R$ 237,45</strong>
-<p>Você economiza R$ 59,55. O desconto já está aplicado no link.</p>
+<p>Você economiza R$ 59,55 na oferta de fim de ano. Não precisa de cupom.</p>
 <a class="cta" href="https://pay.cakto.com.br/32gibnw?src=drenagem_popup">Aproveitar o desconto</a>
 <button class="dismiss">Continuar vendo o curso</button>
 <small>Esta janela fecha em <span id="time">01:00</span></small>
